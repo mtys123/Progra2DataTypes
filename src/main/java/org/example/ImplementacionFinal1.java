@@ -3,6 +3,7 @@ package org.example;
 import org.example.implementations.ConjuntoDDA;
 import org.example.interfaces.ABBTDA;
 import org.example.interfaces.ConjuntoTDA;
+import org.example.interfaces.GrafoTDA;
 
 public final class ImplementacionFinal1 {
 
@@ -131,37 +132,33 @@ public final class ImplementacionFinal1 {
         
     }
 
+    public static ConjuntoTDA encontrarSegundoVecindario (GrafoTDA g, int aristaInicial, int maxAristas){
+        ConjuntoTDA vecindario1 = new ConjuntoDDA();
+        ConjuntoTDA vecindario2 = new ConjuntoDDA();
+        for (int i=0; i<=maxAristas; i++ ){
+            if(g.existeArista(aristaInicial,i)){
+                vecindario1.agregar(i);
+            }
+        }// O(n)
 
+        while (!vecindario1.conjuntoVacio()){
+            int a = vecindario1.elegir();
 
+            for (int i=0; i<=maxAristas; i++ ){
+                if(g.existeArista(a,i)){
+                    vecindario2.agregar(i);
+                }
+            }
+            vecindario1.sacar(a);
 
-
-
-
-
-
-
-
-
-    public static int ejercicio1 (ABBTDA a, int n){
-
-        int elem = 0;
-
-        if (n<0 || a.arbolVacio()){
-            return elem;
         }
 
+        return vecindario2;
 
-
-
-
-
-
-
-
-
-
-
-        return 0;
     }
+
+
+
+
 
 }
